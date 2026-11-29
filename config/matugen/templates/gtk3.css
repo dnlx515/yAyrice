@@ -26,8 +26,6 @@
 @define-color destructive_fg_color {{colors.on_error.default.hex}};
 @define-color borders alpha({{colors.outline.default.hex}}, 0.35);
 
-@import "thunar.css";
-
 scale highlight,
 progressbar progress,
 tab:checked,

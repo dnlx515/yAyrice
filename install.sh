@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-# =============================================================
-#  dotfiles — Hyprland "sunset" rice
-#  Usage: ./install.sh [--yes] [--with-packages]
-#    --yes            non-interactive (all components)
-#    --with-packages  also install the packages listed in packages.txt
-# =============================================================
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -17,7 +11,7 @@ for arg in "$@"; do
     case "$arg" in
         -y|--yes)        ASSUME_YES=1 ;;
         --with-packages) WITH_PACKAGES=1 ;;
-        -h|--help)       sed -n '2,7p' "$0"; exit 0 ;;
+        -h|--help)       printf '%s\n' "Usage: ./install.sh [--yes] [--with-packages]" "  --yes            non-interactive" "  --with-packages  install packages.txt"; exit 0 ;;
         *)               echo "Unknown option: $arg"; exit 1 ;;
     esac
 done
@@ -46,7 +40,6 @@ if [ ! -f "$ROOT/config/hypr/hyprland.lua" ]; then
     exit 1
 fi
 
-# --- component selection ---
 SELECTED=()
 if [ "$ASSUME_YES" = 0 ] && command -v gum >/dev/null 2>&1; then
     mapfile -t SELECTED < <(printf '%s\n' "${COMPONENTS[@]}" | gum choose --no-limit \
@@ -62,7 +55,18 @@ if [ ${#SELECTED[@]} -eq 0 ]; then
     exit 0
 fi
 
-# --- backup + symlinks ---
+GENERATED=(
+    waybar/style.css
+    rofi/config.rasi
+    rofi/power-menu.rasi
+    swaync/style.css
+    cava/config
+    gtk-3.0/gtk.css
+    gtk-4.0/gtk.css
+    gtk-4.0/gtk-dark.css
+    kitty/theme.conf
+)
+
 link_file() {
     local src="$1" dst="$2"
     if [ -e "$dst" ] || [ -L "$dst" ]; then
@@ -71,6 +75,24 @@ link_file() {
     fi
     mkdir -p "$(dirname "$dst")"
     ln -sfn "$src" "$dst"
+}
+
+copy_file() {
+    local src="$1" dst="$2"
+    if [ -e "$dst" ] || [ -L "$dst" ]; then
+        mkdir -p "$BACKUP/$(dirname "${dst#$HOME/}")"
+        cp -a "$dst" "$BACKUP/${dst#$HOME/}"
+    fi
+    mkdir -p "$(dirname "$dst")"
+    cp -f "$src" "$dst"
+}
+
+is_generated() {
+    local rel="$1" g
+    for g in "${GENERATED[@]}"; do
+        [ "$g" = "$rel" ] && return 0
+    done
+    return 1
 }
 
 for c in "${SELECTED[@]}"; do
@@ -82,7 +104,12 @@ for c in "${SELECTED[@]}"; do
     say "→ $c"
     for f in "$src"/*; do
         if [ -e "$f" ]; then
-            link_file "$f" "$HOME/.config/$c/$(basename "$f")"
+            rel="$c/$(basename "$f")"
+            if is_generated "$rel"; then
+                copy_file "$f" "$HOME/.config/$rel"
+            else
+                link_file "$f" "$HOME/.config/$rel"
+            fi
         fi
     done
 done
@@ -96,16 +123,14 @@ if [ "$(basename "$current_shell")" != "zsh" ]; then
     say "To use this config: chsh -s /usr/bin/zsh"
 fi
 
-# --- wallpaper ---
 if [ -f "$ROOT/wallpapers/sunset.png" ]; then
-    mkdir -p "$HOME/Pictures/wallpapers"
-    if [ ! -f "$HOME/Pictures/wallpapers/sunset.png" ]; then
-        cp "$ROOT/wallpapers/sunset.png" "$HOME/Pictures/wallpapers/sunset.png"
-        say "→ wallpaper copied to ~/Pictures/wallpapers/sunset.png"
+    mkdir -p "$HOME/wallpapers"
+    if [ ! -f "$HOME/wallpapers/sunset.png" ]; then
+        cp "$ROOT/wallpapers/sunset.png" "$HOME/wallpapers/sunset.png"
+        say "→ wallpaper copied to ~/wallpapers/sunset.png"
     fi
 fi
 
-# --- packages ---
 if [ "$WITH_PACKAGES" = 1 ] || { [ "$ASSUME_YES" = 0 ] && ask "Install packages from packages.txt?"; }; then
     mapfile -t PKGS < <(grep -vE '^[[:space:]]*(#|$)' "$ROOT/packages.txt")
     if [ ${#PKGS[@]} -gt 0 ]; then

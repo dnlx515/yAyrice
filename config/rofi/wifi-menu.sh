@@ -19,8 +19,8 @@ list_networks() {
 main_menu() {
     {
         echo "󰖩  Wi-Fi"
+        echo "󰤮  Disconnect"
         echo "󰐥  Wi-Fi Off"
-        echo "󰒓  Connection Editor"
         echo "󰑓  Rescan"
     } | rofi -dmenu -i -p "Network" -theme "$THEME" -theme-str 'window {width: 380px;} listview {lines: 4;}'
 }
@@ -42,6 +42,13 @@ connect_ssid() {
         && notify "Connected to $ssid" || notify "Failed: $ssid"
 }
 
+disconnect_wifi() {
+    local dev
+    dev="$(nmcli -t -f DEVICE,TYPE,STATE device status | awk -F: '$2=="wifi" && $3=="connected" {print $1; exit}')"
+    [ -z "$dev" ] && { notify "Not connected"; return; }
+    nmcli device disconnect "$dev" >/dev/null 2>&1 && notify "Disconnected" || notify "Failed to disconnect"
+}
+
 case "$1" in
     list)
         sel=$(pick_network) || exit 0
@@ -51,9 +58,9 @@ case "$1" in
     *)
         choice=$(main_menu) || exit 0
         case "$choice" in
+            *Disconnect)   disconnect_wifi ;;
             *Wi-Fi\ Off)   nmcli radio wifi off ;;
-            *Connection\ Editor) nm-connection-editor & ;;
-            *Rescan)       nmcli device wifi rescan >/dev/null 2>&1 ; exec "$0" list ;;
+            *Rescan)       nmcli device wifi rescan >/dev/null 2>&1; sleep 2; exec "$0" list ;;
             *Wi-Fi*)       exec "$0" list ;;
         esac
         ;;

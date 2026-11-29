@@ -34,7 +34,11 @@ output_path = '~/.cache/matugen/zsh-colors.zsh'
 [templates.sddm]
 input_path = '~/.config/matugen/templates/sddm-theme.conf'
 output_path = '~/.cache/matugen/sddm-theme.conf'
-post_hook = 'install -m 644 ~/.cache/matugen/sddm-theme.conf /usr/share/sddm/themes/simple_sddm_2/theme.conf'
+
+[templates.kitty]
+input_path = '~/.config/matugen/templates/kitty.conf'
+output_path = '~/.config/kitty/theme.conf'
+post_hook = 'pkill -SIGUSR1 -x kitty'
 
 [templates.gtk3]
 input_path = '~/.config/matugen/templates/gtk3.css'

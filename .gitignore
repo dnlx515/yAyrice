@@ -1,4 +1,3 @@
-# cache and leftovers
 *.bak
 *.save
 *~
@@ -6,14 +5,10 @@
 rice-backup-*
 *.log
 __pycache__/
-
-# secrets (must never end up in the repo)
 .env
 .env.*
 *.key
 *.pem
 secrets*
-
-# personal wallpapers: only the default one ships
 wallpapers/*
 !wallpapers/sunset.png

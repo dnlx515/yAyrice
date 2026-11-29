@@ -13,10 +13,10 @@
 }
 
 .notification {
-  background: rgba(19, 19, 24, 0.94);
-  border: 1px solid rgba(193, 193, 255, 0.40);
+  background: rgba(17, 19, 24, 0.94);
+  border: 1px solid rgba(172, 199, 255, 0.40);
   border-radius: 16px;
-  color: #e4e1e9;
+  color: #e2e2e9;
   padding: 12px 14px;
 }
 
@@ -25,47 +25,47 @@
 }
 
 .summary {
-  color: #c1c1ff;
+  color: #acc7ff;
   font-weight: 700;
 }
 
 .body,
 .notification-body {
-  color: #e4e1e9;
+  color: #e2e2e9;
 }
 
 .time,
 .app-name {
-  color: #c8c5d0;
+  color: #c4c6d0;
 }
 
 .close-button {
-  background: rgba(193, 193, 255, 0.16);
-  color: #c1c1ff;
+  background: rgba(172, 199, 255, 0.16);
+  color: #acc7ff;
   border-radius: 10px;
   padding: 4px 6px;
 }
 
 .close-button:hover {
-  background: rgba(193, 193, 255, 0.32);
+  background: rgba(172, 199, 255, 0.32);
 }
 
 .control-center {
-  background: rgba(19, 19, 24, 0.96);
-  border: 1px solid rgba(193, 193, 255, 0.35);
+  background: rgba(17, 19, 24, 0.96);
+  border: 1px solid rgba(172, 199, 255, 0.35);
   border-radius: 18px;
-  color: #e4e1e9;
+  color: #e2e2e9;
   padding: 14px;
 }
 
 .control-center .widget-title {
-  color: #c1c1ff;
+  color: #acc7ff;
   font-weight: 700;
 }
 
 .widget-title > button {
-  background: rgba(193, 193, 255, 0.16);
-  color: #c1c1ff;
+  background: rgba(172, 199, 255, 0.16);
+  color: #acc7ff;
   border-radius: 10px;
   border: none;
 }
@@ -74,17 +74,17 @@
 .widget-volume,
 .widget-backlight,
 .widget-mpris {
-  color: #e4e1e9;
+  color: #e2e2e9;
 }
 
 .widget-buttons-grid > flowbox > flowboxchild > button {
-  background: rgba(193, 193, 255, 0.14);
-  color: #e4e1e9;
+  background: rgba(172, 199, 255, 0.14);
+  color: #e2e2e9;
   border-radius: 12px;
 }
 
 .widget-buttons-grid > flowbox > flowboxchild > button:hover {
-  background: rgba(193, 193, 255, 0.30);
+  background: rgba(172, 199, 255, 0.30);
 }
 
 .notification-default-action {
@@ -92,5 +92,5 @@
 }
 
 .notification-default-action:hover {
-  background: rgba(193, 193, 255, 0.10);
+  background: rgba(172, 199, 255, 0.10);
 }

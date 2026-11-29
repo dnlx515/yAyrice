@@ -1,13 +1,13 @@
 * {
     font: "CaskaydiaCove Nerd Font 11";
-    background: #131318A6;
-    background-alt: #1f1f25CC;
-    foreground: #e4e1e9;
-    muted: #c8c5d0;
-    accent: #c1c1ff;
-    accent-soft: #404178CC;
-    border: #c1c1ff99;
-    urgent: #918f9a;
+    background: #111318A6;
+    background-alt: #1e2025CC;
+    foreground: #e2e2e9;
+    muted: #c4c6d0;
+    accent: #acc7ff;
+    accent-soft: #2a4678CC;
+    border: #acc7ff99;
+    urgent: #8e9099;
 
     selected-normal-background: @accent-soft;
     selected-normal-foreground: @foreground;
@@ -90,7 +90,7 @@ element selected.normal {
     background-color: @accent-soft;
     text-color: @foreground;
     border: 1px;
-    border-color: #c1c1ff70;
+    border-color: #acc7ff70;
 }
 
 element-text {

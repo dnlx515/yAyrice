@@ -3,7 +3,6 @@
 THEME="$HOME/.config/rofi/power-menu.rasi"
 
 chosen=$(printf '%s\n' \
-    '󰌾  Lock' \
     '󰗽  Logout' \
     '󰜉  Reboot' \
     '󰐥  Shutdown' |
@@ -15,9 +14,6 @@ chosen=$(printf '%s\n' \
 )
 
 case "$chosen" in
-    '󰌾  Lock')
-        loginctl lock-session
-        ;;
     '󰗽  Logout')
         hyprctl dispatch exit
         ;;
