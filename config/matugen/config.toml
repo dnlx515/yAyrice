@@ -39,6 +39,7 @@ post_hook = 'install -m 644 ~/.cache/matugen/sddm-theme.conf /usr/share/sddm/the
 [templates.gtk3]
 input_path = '~/.config/matugen/templates/gtk3.css'
 output_path = '~/.config/gtk-3.0/gtk.css'
+post_hook = 'systemctl --user restart xdg-desktop-portal-gtk'
 
 [templates.gtk4]
 input_path = '~/.config/matugen/templates/gtk4.css'
