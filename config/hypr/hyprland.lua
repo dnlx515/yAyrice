@@ -391,6 +391,7 @@ hl.window_rule({
    hl.bind("SUPER + W", hl.dsp.exec_cmd("rofi -show drun -theme ~/.config/rofi/config.rasi"))
    hl.bind("SUPER + B", hl.dsp.exec_cmd("hyprshot -m region"))
    hl.bind("SUPER + X", hl.dsp.exec_cmd("~/.config/rofi/power-menu.sh"))
+   hl.bind("SUPER + O", hl.dsp.exec_cmd("~/.config/rofi/wifi-menu.sh"))
 
 local matugenOk, matugenColors = pcall(dofile, (os.getenv("HOME") or "") .. "/.cache/matugen/colors.lua")
 if matugenOk and type(matugenColors) == "table" then
