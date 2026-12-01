@@ -51,7 +51,7 @@ else
 fi
 
 if [ ${#SELECTED[@]} -eq 0 ]; then
-    warn "No component selected, exiting."
+    warn "No component selected (in the menu: Space to select, Enter to confirm)."
     exit 0
 fi
 
@@ -95,6 +95,26 @@ is_generated() {
     return 1
 }
 
+COUNT=0
+
+link_tree() {
+    local src="$1" rel="$2" f name
+    for f in "$src"/*; do
+        [ -e "$f" ] || continue
+        name="$(basename "$f")"
+        if [ -d "$f" ] && [ ! -L "$f" ]; then
+            mkdir -p "$HOME/.config/$rel/$name"
+            link_tree "$f" "$rel/$name"
+        elif is_generated "$rel/$name"; then
+            copy_file "$f" "$HOME/.config/$rel/$name"
+            COUNT=$((COUNT + 1))
+        else
+            link_file "$f" "$HOME/.config/$rel/$name"
+            COUNT=$((COUNT + 1))
+        fi
+    done
+}
+
 for c in "${SELECTED[@]}"; do
     src="$ROOT/config/$c"
     if [ ! -d "$src" ]; then
@@ -102,20 +122,12 @@ for c in "${SELECTED[@]}"; do
         continue
     fi
     say "→ $c"
-    for f in "$src"/*; do
-        if [ -e "$f" ]; then
-            rel="$c/$(basename "$f")"
-            if is_generated "$rel"; then
-                copy_file "$f" "$HOME/.config/$rel"
-            else
-                link_file "$f" "$HOME/.config/$rel"
-            fi
-        fi
-    done
+    link_tree "$src" "$c"
 done
 
 say "→ .zshrc"
 link_file "$ROOT/home/.zshrc" "$HOME/.zshrc"
+COUNT=$((COUNT + 1))
 
 current_shell="$(getent passwd "$USER" | cut -d: -f7)"
 if [ "$(basename "$current_shell")" != "zsh" ]; then
@@ -139,6 +151,6 @@ if [ "$WITH_PACKAGES" = 1 ] || { [ "$ASSUME_YES" = 0 ] && ask "Install packages 
     fi
 fi
 
-say "Done."
+say "Done, $COUNT files installed."
 say "Backup of replaced files: $BACKUP"
 say "Log out and back in, or run: hyprctl reload"
